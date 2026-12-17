@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Race Setup | CrewPlan</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="common.js" defer></script>
+    <script src="setup.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="logo" href="/">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          CrewPlan
+        </a>
+        <a href="/">Races</a>
+        <a href="setup.html" data-keep-race class="current" aria-current="page">Race Setup</a>
+        <a href="schedule.html" data-keep-race>Crew Schedule</a>
+        <a href="conditions.html" data-keep-race>Conditions</a>
+        <a href="nutrition.html" data-keep-race>Nutrition</a>
+        <a href="about.html">About</a>
+        <a class="button accent" href="setup.html">+ Add race</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h1 id="pageTitle">Plan a new race</h1>
+          <p class="soft" id="pageSubtitle">Start with the basics. You'll add aid stations next.</p>
+        </div>
+      </div>
+      <p class="message error" id="pageError" role="alert"></p>
+
+      <form class="card" id="raceForm" hidden>
+        <div class="fields">
+          <label>Race name <input id="raceName" maxlength="200" required /></label>
+          <label>Location (optional) <input id="raceLocation" maxlength="200" placeholder="Moab, UT" /></label>
+          <label>Start date and time <input id="raceStart" type="datetime-local" required /></label>
+          <label>
+            Timezone at the race
+            <select id="raceTimezone">
+              <option value="America/New_York">Eastern</option>
+              <option value="America/Chicago">Central</option>
+              <option value="America/Denver">Mountain</option>
+              <option value="America/Phoenix">Arizona</option>
+              <option value="America/Los_Angeles">Pacific</option>
+              <option value="America/Anchorage">Alaska</option>
+              <option value="Pacific/Honolulu">Hawaii</option>
+            </select>
+          </label>
+          <label>Distance (miles) <input id="raceDistance" type="number" min="1" max="1000" step="any" required /></label>
+          <label>Target finish (hours) <input id="raceTarget" type="number" min="0.5" max="500" step="any" required /></label>
+          <label>Race cutoff (hours) <input id="raceCutoff" type="number" min="0.5" max="500" step="any" required /></label>
+        </div>
+        <button type="submit">Save race</button>
+      </form>
+
+      <div class="stack" id="stationSection" hidden>
+        <div class="two-columns">
+          <section class="card stack">
+            <h2>Add an aid station</h2>
+            <form id="searchForm">
+              <div class="inline">
+                <label>Find a place <input id="searchText" placeholder="Monticello, Utah" required /></label>
+                <button type="submit" class="plain">Search</button>
+              </div>
+            </form>
+            <p class="message error" id="searchMessage" role="alert"></p>
+            <ul class="results" id="searchResults"></ul>
+            <p class="soft small-text">
+              Remote station that isn't in the search? Click its spot on the map, or type the
+              coordinates from the runner manual.
+            </p>
+            <form id="stationForm">
+              <div class="fields">
+                <label class="wide">Station name <input id="stationName" maxlength="200" required /></label>
+                <label>Mile <input id="stationMile" type="number" min="0" step="any" required /></label>
+                <label>
+                  Crew access
+                  <select id="stationAccess">
+                    <option>Crew access</option>
+                    <option>Shuttle only</option>
+                    <option>Group draw</option>
+                    <option>No crew</option>
+                  </select>
+                </label>
+                <label>Latitude <input id="stationLatitude" type="number" min="-90" max="90" step="any" required /></label>
+                <label>Longitude <input id="stationLongitude" type="number" min="-180" max="180" step="any" required /></label>
+                <label>Cutoff, hours after start (optional) <input id="stationCutoff" type="number" min="0" max="500" step="any" /></label>
+                <label>Notes (optional) <input id="stationNotes" maxlength="200" /></label>
+              </div>
+              <p class="message error" id="stationMessage" role="alert"></p>
+              <button type="submit">Add station</button>
+            </form>
+          </section>
+          <div class="map" id="map" aria-label="Map of aid stations"></div>
+        </div>
+
+        <section class="stack">
+          <div class="inline">
+            <h2>Aid stations</h2>
+            <a id="scheduleLink" href="schedule.html">Open crew schedule</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mile</th><th>Station</th><th>Location</th><th>Crew access</th><th>Remove</th></tr>
+              </thead>
+              <tbody id="stationRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Place search by <a href="https://nominatim.org">Nominatim</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+      <span>Built by Sanir Byanjankar · INST377, University of Maryland, Fall 2026</span>
+    </footer>
+  </body>
+</html>

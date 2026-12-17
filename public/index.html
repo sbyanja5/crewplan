@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CrewPlan: Ultramarathon crew planning</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="common.js" defer></script>
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="logo" href="/">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          CrewPlan
+        </a>
+        <a href="/" class="current" aria-current="page">Races</a>
+        <a href="setup.html" data-keep-race>Race Setup</a>
+        <a href="schedule.html" data-keep-race>Crew Schedule</a>
+        <a href="conditions.html" data-keep-race>Conditions</a>
+        <a href="nutrition.html" data-keep-race>Nutrition</a>
+        <a href="about.html">About</a>
+        <a class="button accent" href="setup.html">+ Add race</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Know where to be, when to be there, and what to bring.</h1>
+        <p>
+          Add your race's aid stations and your runner's target pace. CrewPlan works out when
+          they'll reach each stop, shows the weather for that spot at that hour, and flags every
+          stretch where you can't reach them.
+        </p>
+        <div class="inline centered">
+          <a class="button" href="setup.html">+ Plan a new race</a>
+          <a href="about.html#how">How it works</a>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>Your races</h2>
+        <p class="message error" id="pageError" role="alert"></p>
+        <div class="three-columns" id="raceList">
+          <p class="soft">Loading races...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Data stored in Supabase · Hosted on Vercel</span>
+      <span>Built by Sanir Byanjankar · INST377, University of Maryland, Fall 2026</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About | CrewPlan</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="common.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="logo" href="/">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          CrewPlan
+        </a>
+        <a href="/">Races</a>
+        <a href="setup.html" data-keep-race>Race Setup</a>
+        <a href="schedule.html" data-keep-race>Crew Schedule</a>
+        <a href="conditions.html" data-keep-race>Conditions</a>
+        <a href="nutrition.html" data-keep-race>Nutrition</a>
+        <a href="about.html" class="current" aria-current="page">About</a>
+        <a class="button accent" href="setup.html">+ Add race</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="two-columns">
+        <section class="stack">
+          <h1>Built for the people who get runners to the finish.</h1>
+          <p>
+            Ultramarathon crews meet their runner at aid stations with food, gear and support,
+            sometimes across five days and 240 miles. Most plan from shared spreadsheets and PDF
+            runner manuals, which can't tell you which stations you can reach, when your runner
+            will get there, or what the weather will be when they do.
+          </p>
+          <p>CrewPlan puts all three on one timeline.</p>
+        </section>
+        <section class="card stack">
+          <h2>Who it's for</h2>
+          <p><strong>Crews</strong><br />Know where to drive and when to be there.</p>
+          <p><strong>Runners</strong><br />Plan pacing and drop bags around crew gaps.</p>
+          <p><strong>Pacers</strong><br />See when the runner reaches each station.</p>
+        </section>
+      </div>
+
+      <section class="stack" id="how" style="margin-top: 48px">
+        <h2>How it works</h2>
+        <div class="three-columns">
+          <div class="card stack">
+            <h3>1. Add your race</h3>
+            <p>Enter the start time and each aid station: mile, location, and whether crew can get in.</p>
+          </div>
+          <div class="card stack">
+            <h3>2. Set a target finish</h3>
+            <p>CrewPlan estimates when your runner reaches every station and flags the longest stretch with no crew access.</p>
+          </div>
+          <div class="card stack">
+            <h3>3. Plan each stop</h3>
+            <p>Check the drive, the weather and whether it will be dark, then pack from a checklist that saves as you go.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stack" style="margin-top: 48px">
+        <h2>Good to know</h2>
+        <p>
+          ETAs assume one steady pace from start to finish. Real runners slow down, sleep and stop at
+          aid stations, so change the target finish during the race as you learn more. Always check
+          road access and cutoffs against the official runner manual.
+        </p>
+        <h2>Where the data comes from</h2>
+        <p>
+          Places: <a href="https://nominatim.org">Nominatim</a>. Drive times:
+          <a href="https://project-osrm.org">OSRM</a>. Both use
+          <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> data. Sunrise and sunset:
+          <a href="https://sunrise-sunset.org">Sunrise-Sunset.org</a>. Weather:
+          <a href="https://open-meteo.com">Open-Meteo</a>. Nutrition:
+          <a href="https://fdc.nal.usda.gov">USDA FoodData Central</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Data stored in Supabase · Hosted on Vercel</span>
+      <span>Built by Sanir Byanjankar · INST377, University of Maryland, Fall 2026</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nutrition | CrewPlan</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="common.js" defer></script>
+    <script src="nutrition.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="logo" href="/">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          CrewPlan
+        </a>
+        <a href="/">Races</a>
+        <a href="setup.html" data-keep-race>Race Setup</a>
+        <a href="schedule.html" data-keep-race>Crew Schedule</a>
+        <a href="conditions.html" data-keep-race>Conditions</a>
+        <a href="nutrition.html" data-keep-race class="current" aria-current="page">Nutrition</a>
+        <a href="about.html">About</a>
+        <a class="button accent" href="setup.html">+ Add race</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h1 id="pageTitle">Nutrition and packing</h1>
+          <p class="soft" id="pageSubtitle">What the crew needs to bring, and what the food adds up to.</p>
+        </div>
+        <div class="inline">
+          <label>
+            Race
+            <select id="racePicker"></select>
+          </label>
+        </div>
+      </div>
+      <p class="message error" id="pageError" role="alert"></p>
+      <p class="message" id="noRace" hidden>
+        No race to show yet. <a href="setup.html">Add your first race</a>.
+      </p>
+
+      <div class="stack" id="plan" hidden>
+        <div class="stats">
+          <div class="stat">Packed <strong id="packedCount"></strong></div>
+          <div class="stat">Calories <strong id="totalCalories"></strong></div>
+          <div class="stat">Carbs <strong id="totalCarbs"></strong></div>
+          <div class="stat">Sodium <strong id="totalSodium"></strong></div>
+        </div>
+        <p class="soft small-text" id="perHour"></p>
+
+        <div class="two-columns">
+          <section class="card stack">
+            <h2>Add food</h2>
+            <form id="foodForm">
+              <div class="inline">
+                <label>Search USDA foods <input id="foodText" placeholder="banana" required /></label>
+                <button type="submit" class="plain">Search</button>
+              </div>
+            </form>
+            <p class="message error" id="foodMessage" role="alert"></p>
+            <ul class="results" id="foodResults"></ul>
+          </section>
+          <section class="card stack">
+            <h2>Add gear</h2>
+            <form id="gearForm">
+              <div class="inline">
+                <label>Item <input id="gearName" maxlength="200" placeholder="Headlamp" required /></label>
+                <label>Quantity <input id="gearQuantity" type="number" min="1" max="999" step="1" value="1" required /></label>
+              </div>
+              <p class="message error" id="gearMessage" role="alert"></p>
+              <button type="submit">Add gear</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="stack">
+          <h2>Packing list</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Packed</th><th>Item</th><th>Quantity</th><th>Calories</th><th>Carbs</th><th>Sodium</th><th>Remove</th></tr>
+              </thead>
+              <tbody id="itemRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Nutrition data by <a href="https://fdc.nal.usda.gov">USDA FoodData Central</a></span>
+      <span>Built by Sanir Byanjankar · INST377, University of Maryland, Fall 2026</span>
+    </footer>
+  </body>
+</html>

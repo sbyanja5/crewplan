@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crew Schedule | CrewPlan</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="common.js" defer></script>
+    <script src="schedule.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="logo" href="/">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          CrewPlan
+        </a>
+        <a href="/">Races</a>
+        <a href="setup.html" data-keep-race>Race Setup</a>
+        <a href="schedule.html" data-keep-race class="current" aria-current="page">Crew Schedule</a>
+        <a href="conditions.html" data-keep-race>Conditions</a>
+        <a href="nutrition.html" data-keep-race>Nutrition</a>
+        <a href="about.html">About</a>
+        <a class="button accent" href="setup.html">+ Add race</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h1 id="pageTitle">Crew Schedule</h1>
+          <p class="soft" id="pageSubtitle">When the runner arrives, and how you get there.</p>
+        </div>
+        <div class="inline">
+          <label>
+            Race
+            <select id="racePicker"></select>
+          </label>
+        </div>
+      </div>
+      <p class="message error" id="pageError" role="alert"></p>
+      <p class="message" id="noRace" hidden>
+        No race to show yet. <a href="setup.html">Add your first race</a>.
+      </p>
+
+      <div class="stack" id="plan" hidden>
+        <form class="inline" id="paceForm">
+          <label class="narrow">Target finish (hours) <input id="targetHours" type="number" min="0.5" max="500" step="any" required /></label>
+          <button type="submit">Recalculate ETAs</button>
+          <a class="button plain" id="editLink" href="setup.html">Edit stations</a>
+        </form>
+
+        <div class="stats">
+          <div class="stat">Crew stops <strong id="crewStops"></strong></div>
+          <div class="stat alert">Longest crew blackout <strong id="blackoutMiles"></strong></div>
+          <div class="stat">Projected finish <strong id="projectedFinish"></strong></div>
+          <div class="stat" id="marginTile">Margin before cutoff <strong id="cutoffMargin"></strong></div>
+        </div>
+
+        <p class="message error" id="extraErrors" role="alert"></p>
+
+        <section class="stack">
+          <div>
+            <h2>Aid station timeline</h2>
+            <p class="soft small-text" id="weatherNote"></p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mile</th><th>Station</th><th>Runner ETA</th><th>Access</th>
+                  <th>Drive from last stop</th><th>Headlamp</th><th>Weather at ETA</th>
+                </tr>
+              </thead>
+              <tbody id="timelineRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="stack">
+          <h2>Crew driving route</h2>
+          <div class="map" id="map" aria-label="Map of the driving route between crew stops"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Drive times by <a href="https://project-osrm.org">OSRM</a> · Sun data by <a href="https://sunrise-sunset.org">Sunrise-Sunset.org</a> · Weather by <a href="https://open-meteo.com">Open-Meteo</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+      <span>Built by Sanir Byanjankar · INST377, University of Maryland, Fall 2026</span>
+    </footer>
+  </body>
+</html>
