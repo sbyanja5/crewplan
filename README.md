@@ -15,6 +15,9 @@ station, the drive between crew stops, whether the runner needs a headlamp, and 
 place and hour. It also flags the longest stretch with no crew access and keeps a packing list with
 nutrition totals.
 
+## Why I built this
+I built CrewPlan for my uncle, an ultrarunner whose 200+ mile races I crew. We plan from a shared spreadsheet and PDF runner manuals, and I wanted one place that shows where to be, when, and what the weather will be.
+
 ## Pages
 
 | Page | What it's for |
