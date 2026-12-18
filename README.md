@@ -1,6 +1,6 @@
 # CrewPlan
 
-**Live site:** ADD-YOUR-VERCEL-LINK-HERE
+**Live site:** https://crewplan-two.vercel.app.
 
 CrewPlan is a race planner for ultramarathon crews. Crews meet their runner at aid stations with
 food, gear and support, often over several days and hundreds of miles. Most plan from shared
