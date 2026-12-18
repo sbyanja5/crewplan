@@ -39,6 +39,8 @@ Jump to the [Developer Manual](#developer-manual) below, or read it as its own f
 
 
 ---
+##AI note
+I used AI to assist me on this project.
 
 ## Developer Manual
 
